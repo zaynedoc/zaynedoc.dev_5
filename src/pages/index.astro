@@ -1,0 +1,52 @@
+---
+import '@fontsource/arapey/latin-400.css';
+import '@fontsource/inria-serif/latin-700.css';
+import '@fontsource/zalando-sans/latin-400.css';
+import '@fontsource/zalando-sans/latin-400-italic.css';
+import '../styles/site.css';
+import Showcase from '../components/Showcase.astro';
+import { projects, experience } from '../portfolio';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c1a25" />
+    <title>Zayne Dockery — Developer &amp; Ambassador</title>
+    <meta name="description" content="Zayne Dockery’s projects and experience in full-stack engineering, cloud infrastructure, and design at UCF." />
+  </head>
+  <body id="home">
+    <header>
+      <nav class="column" aria-label="Main">
+        <a href="#home">/home</a>
+        <a href="#projects">/projects</a>
+        <a href="#experience">/experience</a>
+      </nav>
+    </header>
+    <main>
+      <div class="column hero">
+        <h1>Zayne Dockery</h1>
+        <p>Ambassador, Developer, Undergraduate</p>
+      </div>
+      <div class="mesh"></div>
+      <div class="column intro">
+        <p>I focus on full-stack engineering and cloud infrastructure. I’m currently studying for my bachelor’s in information technology at <a href="https://www.ucf.edu/">UCF ↗</a>.</p>
+        <p>I’m currently a <a href="https://www.figma.com/">Figma ↗</a> Campus Leader, and recently just concluded my software engineering internship at <a href="https://www.bny.com/">BNY ↗</a>.</p>
+      </div>
+      <div class="mesh"></div>
+      <div class="column">
+        <Showcase id="projects" title="Recent Works" entries={projects}
+          link="GitHub" href="https://github.com/zaynedoc" />
+        <Showcase id="experience" title="My Journey" entries={experience}
+          link="LinkedIn" href="https://www.linkedin.com/in/zaynedoc/" />
+      </div>
+    </main>
+    <footer>
+      <div class="column">
+        <a href="mailto:zayne@zaynedoc.dev">zayne@zaynedoc.dev ↗</a>
+        <span>design inspired by <a href="https://zed.dev/">zed.dev ↗</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

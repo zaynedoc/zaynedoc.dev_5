@@ -1,0 +1,115 @@
+---
+import type { Entry } from '../portfolio';
+
+interface Props {
+  id: string;
+  title: string;
+  link: string;
+  href: string;
+  entries: Entry[];
+}
+const { id, title, link, href, entries } = Astro.props;
+---
+<section id={id} aria-labelledby={id + '-heading'}>
+  <div class="heading">
+    <h2 id={id + '-heading'}>{title}</h2>
+    <a href={href}>{link} ↗</a>
+  </div>
+  <div class="showcase">
+    <div class="stage">
+      {entries.map((entry, i) => (
+        <div class="preview" hidden={i !== 0}>
+          <img src={entry.image} alt={entry.alt} width="1280" height="720" loading={i ? 'lazy' : 'eager'} />
+          {entry.video && (
+            <video muted playsinline loop preload="none" src={entry.video}
+              aria-label={entry.alt} hidden></video>
+          )}
+        </div>
+      ))}
+    </div>
+    <ul>
+      {entries.map((entry, i) => (
+        <li>
+          <a href={entry.href}>
+            <span class="name">{entry.name}</span>
+            <span class="detail"><span aria-hidden="true">{' { '}</span><em>{entry.detail}</em></span>
+          </a>
+          <button type="button" data-selected={String(i === 0)}
+            aria-label={(entry.video ? 'Play ' : 'View ') + entry.name + ' preview'}>
+            {entry.video ? 'Play' : 'View'}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const panel of document.querySelectorAll<HTMLElement>('.showcase')) {
+    const previews = panel.querySelectorAll<HTMLElement>('.preview');
+    const rows = panel.querySelectorAll('li');
+    let current = 0;
+
+    function select(index: number, play: boolean) {
+      const previous = previews[current];
+      if (index !== current) {
+        previous.querySelector('video')?.pause();
+        previous.hidden = true;
+        rows[current].querySelector('button')!.dataset.selected = 'false';
+      }
+      current = index;
+      const preview = previews[index];
+      preview.hidden = false;
+      rows[index].querySelector('button')!.dataset.selected = 'true';
+      const video = preview.querySelector('video');
+      if (!video || !play) return;
+      video.muted = true;
+      // Keep the still visible until the first frame is ready.
+      video.play().then(() => { video.hidden = false; }).catch(() => {
+        if (video.paused) video.hidden = true;
+      });
+    }
+
+    rows.forEach((row, index) => {
+      const link = row.querySelector('a')!;
+      const button = row.querySelector('button')!;
+      const video = previews[index].querySelector('video');
+      row.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') select(index, !reduced.matches);
+      });
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) select(index, !reduced.matches);
+      });
+      button.addEventListener('click', () => {
+        if (video && !video.paused) video.pause();
+        else select(index, true);
+      });
+      function updateControl() {
+        const action = video?.paused ? 'Play' : 'Pause';
+        button.textContent = action;
+        button.setAttribute('aria-label', action + ' ' + link.querySelector('.name')!.textContent + ' preview');
+      }
+      video?.addEventListener('play', updateControl);
+      video?.addEventListener('pause', updateControl);
+    });
+
+    function pause() {
+      previews[current].querySelector('video')?.pause();
+    }
+    panel.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') pause();
+    });
+    panel.addEventListener('focusout', event => {
+      if (!(event.relatedTarget instanceof Node && panel.contains(event.relatedTarget))) pause();
+    });
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'Escape') pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pause();
+    }).observe(panel);
+    panel.classList.add('interactive');
+  }
+</script>
