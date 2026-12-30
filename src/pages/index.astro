@@ -5,6 +5,7 @@ import '@fontsource/zalando-sans/latin-400.css';
 import '@fontsource/zalando-sans/latin-400-italic.css';
 import '../styles/site.css';
 import Showcase from '../components/Showcase.astro';
+import Portrait from '../components/Portrait.astro';
 import { projects, experience } from '../portfolio';
 ---
 <!doctype html>
@@ -19,25 +20,44 @@ import { projects, experience } from '../portfolio';
   <body id="home">
     <header>
       <nav class="column" aria-label="Main">
-        <a href="#home">/home</a>
-        <a href="#projects">/projects</a>
-        <a href="#experience">/experience</a>
+        <a href="#home">zaynedoc.dev</a>
+        <span aria-hidden="true">=</span>
+        <div class="nav-array">
+          <span aria-hidden="true">[</span>
+          <a href="#projects">/projects</a>
+          <a href="#experience">/experience</a>
+          <a href="#about">/about</a>
+          <span aria-hidden="true">]</span>
+        </div>
       </nav>
     </header>
     <main>
       <div class="column hero">
-        <h1>Zayne Dockery</h1>
-        <p>Ambassador, Developer, Undergraduate</p>
+        <div class="identity">
+          <h1>Zayne Dockery</h1>
+          <p>Ambassador, Developer, Undergraduate</p>
+        </div>
+        <Portrait />
       </div>
       <div class="mesh"></div>
-      <div class="column intro">
-        <p>I focus on full-stack engineering and cloud infrastructure. I’m currently studying for my bachelor’s in information technology at <a href="https://www.ucf.edu/">UCF ↗</a>.</p>
-        <p>I’m currently a <a href="https://www.figma.com/">Figma ↗</a> Campus Leader, and recently just concluded my software engineering internship at <a href="https://www.bny.com/">BNY ↗</a>.</p>
+      <div class="intro-band" id="about">
+        <div class="column intro">
+          <p>I build web apps and the cloud infrastructure they run on, while studying information technology at <a href="https://www.ucf.edu/">UCF ↗</a>.</p>
+          <dl>
+            <dt>Now</dt>
+            <dd>Hosting workshops as a <a href="https://www.figma.com/">Figma ↗</a> Campus Leader</dd>
+            <dt>Now</dt>
+            <dd>Helping as web dev at <a href="https://www.instagram.com/kdi.club/">KDI ↗</a> &amp; outreach at <a href="https://club.knighthacks.org/">KH ↗</a></dd>
+            <dt>Next</dt>
+            <dd>Returning to <a href="https://www.bny.com/">BNY ↗</a> as a SWE intern in summer ’27</dd>
+          </dl>
+        </div>
       </div>
       <div class="mesh"></div>
       <div class="column">
         <Showcase id="projects" title="Recent Works" entries={projects}
           link="GitHub" href="https://github.com/zaynedoc" />
+        <div class="mesh section-divider" aria-hidden="true"></div>
         <Showcase id="experience" title="My Journey" entries={experience}
           link="LinkedIn" href="https://www.linkedin.com/in/zaynedoc/" />
       </div>

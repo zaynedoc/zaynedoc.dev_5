@@ -32,7 +32,7 @@ const { id, title, link, href, entries } = Astro.props;
         <li>
           <a href={entry.href}>
             <span class="name">{entry.name}</span>
-            <span class="detail"><span aria-hidden="true">{' { '}</span><em>{entry.detail}</em></span>
+            <span class="detail">{entry.detail}</span>
           </a>
           <button type="button" data-selected={String(i === 0)}
             aria-label={(entry.video ? 'Play ' : 'View ') + entry.name + ' preview'}>

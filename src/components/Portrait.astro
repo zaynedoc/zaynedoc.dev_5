@@ -1,0 +1,81 @@
+---
+import portrait from './portrait.txt?raw';
+---
+
+<section class="terminal" aria-label="Portfolio terminal">
+  <div class="screen">
+    <div role="log" aria-label="Terminal output">
+      <div><span class="prompt">[zayne@zaynedoc /]$</span> open art/portait.txt</div>
+      <pre role="img" aria-label="ASCII portrait of Zayne Dockery">{portrait.trimEnd()}</pre>
+      <div id="hint" hidden>Type <button type="button">help</button> for commands.</div>
+    </div>
+    <form hidden>
+      <label>
+        <span class="prompt">[zayne@zaynedoc /]$</span>
+        <input aria-label="Terminal command" aria-describedby="hint" autocomplete="off"
+          autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="128" placeholder="█" />
+      </label>
+    </form>
+  </div>
+</section>
+
+<style>
+  .screen {
+    font-size: min(14px, 4cqi);
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    height: calc(24lh + 1px);
+    overflow-wrap: anywhere;
+  }
+  [role="log"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+    overflow: clip;
+  }
+  [role="log"] > :global(*), form { flex: none; }
+  .screen :global(pre) {
+    color: var(--text);
+    font: inherit;
+    width: max-content;
+    margin: .5lh 0 .5lh auto;
+  }
+  .screen :global(.prompt), #hint { color: var(--prompt); }
+  .screen :global(pre.arch) {
+    margin-inline: auto;
+    color: #57b5e9;
+  }
+  label { display: flex; gap: 1ch; align-items: center; }
+  input {
+    min-width: 0;
+    flex: 1;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+  }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input:focus::placeholder { color: transparent; }
+  input:focus { outline: none; }
+  label:focus-within { background: var(--hover); }
+  #hint button {
+    display: inline;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-decoration: underline dotted 1px;
+    text-underline-offset: .25em;
+    text-decoration-skip-ink: none;
+  }
+  #hint button:not(:hover) { color: inherit; }
+  #hint button:hover { text-decoration-style: solid; }
+</style>
+
+<script>
+  import { startTerminal } from './terminal';
+  const terminal = document.querySelector<HTMLElement>('.terminal');
+  if (terminal) startTerminal(terminal);
+</script>
