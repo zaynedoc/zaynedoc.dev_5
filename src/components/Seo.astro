@@ -1,0 +1,57 @@
+---
+import { author, description as defaultDescription, pages, structuredData } from '../seo';
+
+const site = Astro.site!;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const page = pages[path];
+const title = page?.title ?? '404 | Zayne Dockery';
+const description = page?.description ?? defaultDescription;
+const url = path === '/' ? site.origin : new URL(path, site).href;
+const indexable = page?.priority !== undefined;
+const robots = indexable ? 'index, follow' : 'noindex, nofollow';
+const image = page?.image;
+const imageUrl = image && new URL(image.path, site).href;
+---
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<meta name="application-name" content={site.hostname} />
+<link rel="author" href={site.origin} />
+<meta name="author" content={author} />
+<meta name="creator" content={author} />
+<meta name="publisher" content={author} />
+<meta name="keywords" content="Zayne Dockery,software developer,full-stack engineering,cloud infrastructure,UX/UI,DevOps,application security,portfolio" />
+<meta name="category" content="technology" />
+<meta name="format-detection" content="telephone=no, address=no, email=no" />
+<link rel="icon" href="/favicon.ico" sizes="128x128" type="image/x-icon" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="robots" content={page ? robots : 'noindex, follow'} />
+{page && <meta name="googlebot" content={indexable
+  ? 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'
+  : robots} />}
+{indexable && <link rel="canonical" href={url} />}
+{image && (
+  <>
+    <meta property="og:type" content={page.article ? 'article' : 'website'} />
+    <meta property="og:url" content={url} />
+    {path !== '/works/szg' && <meta property="og:site_name" content={site.hostname} />}
+    {(indexable || path === '/library') && <meta property="og:locale" content="en_US" />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={imageUrl} />
+    {path !== '/works/szg' && (
+      <>
+        <meta name="twitter:image:alt" content={image.alt} />
+        <meta name="twitter:image:width" content={String(image.width)} />
+        <meta name="twitter:image:height" content={String(image.height)} />
+      </>
+    )}
+  </>
+)}
+<script type="application/ld+json" set:html={JSON.stringify(structuredData(site)).replace(/</g, '\\u003c')} />

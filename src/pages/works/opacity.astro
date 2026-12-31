@@ -1,0 +1,174 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const sections = [
+  { id: 'context', label: 'Initial context' },
+  { id: 'wrap', label: 'WMPL Wrap' },
+  { id: 'pivot', label: 'Opacity' },
+  { id: 'interface', label: 'User experience' },
+  { id: 'engineering', label: 'Open-source solutions' },
+  { id: 'display-titles', label: 'Display titles', nested: true },
+  { id: 'missing-files', label: 'Missing files', nested: true },
+  { id: 'playlist-additions', label: 'Playlist additions', nested: true },
+  { id: 'reflection', label: 'Reflections' },
+];
+---
+<CaseStudy
+  title="Opacity"
+  summary="Replacing Microsoft’s legacy media player with proper logistics overview in listening data"
+  date="2026-12-27"
+  source="https://github.com/zaynedoc/opacity"
+  film={{
+    src: '/videos/opacity/overview-loop.mp4',
+    poster: '/videos/opacity/overview-loop.webp',
+    label: 'Opacity overview showing how my CD collection workflow changed',
+  }}
+  sections={sections}
+>
+  <section id="context" aria-labelledby="context-title">
+    <h2 id="context-title">Initial Context</h2>
+    <p>
+      I ripped CDs and played them in Windows Media Player Legacy (WMPL), tagged the tracks in MusicBrainz Picard, and shared what I was listening to on Discord.
+    </p>
+    <p>
+      WMPL showed me how many times I’d played a song. What I wanted was a history I could look back through, with a date and time for each listen.
+    </p>
+    <figure>
+      <video data-animation playsinline muted loop preload="none" width="1600" height="520"
+        src="/videos/opacity/before-wrap.mp4" poster="/videos/opacity/before-wrap.png"
+        aria-label="CD workflow before WMPL Wrap"></video>
+    </figure>
+    <p>
+      WMPL was closed source, so I couldn’t change how it recorded plays. Microsoft’s Component Object Model (COM) API did let other apps read those play counts. I started there.
+    </p>
+  </section>
+
+  <section id="wrap" aria-labelledby="wrap-title">
+    <h2 id="wrap-title">Initial Solution — WMPL Wrap</h2>
+    <p>
+      WMPL Wrap was a lightweight companion that read WMPL data and saved periodic listening snapshots. It made changes in cumulative play counts visible over time and connected the current track to Discord Rich Presence. This let me test the listening-history idea without replacing the player first.
+    </p>
+    <p>Yet, Wrap exposed several issues regarding my developmental approach.</p>
+    <ul>
+      <li>The logistics dashboard tried to show too many controls at once.</li>
+      <li>Sorting the full library of user data could make the interface lag.</li>
+      <li>WMPL, too, posed as outdated software and wasn’t optimized for modern systems.</li>
+    </ul>
+    <p>
+      Wrap also gave me a fourth app to manage. Every time I bought a CD, I’d rip it in WMPL, tag it in Picard, set up the cover art in Discord’s developer portal, and check Wrap for listening stats. Then I’d go back to WMPL to play the album.
+    </p>
+    <figure>
+      <video data-animation playsinline muted loop preload="none" width="1600" height="520"
+        src="/videos/opacity/with-wrap.mp4" poster="/videos/opacity/with-wrap.png"
+        aria-label="CD workflow with WMPL Wrap"></video>
+    </figure>
+  </section>
+
+  <section id="pivot" aria-labelledby="pivot-title">
+    <h2 id="pivot-title">Reducing the Workflow — Opacity</h2>
+    <p>
+      The problem became bigger than displaying listening history with Wrap. So, I began planning on developing Opacity, an open-source Windows app to bring most of the core functionalities into one place.
+    </p>
+    <ul aria-label="Opacity capabilities">
+      <li>Local playback</li>
+      <li>CD ripping</li>
+      <li>Metadata lookup</li>
+      <li>Library management</li>
+      <li>Listening stats</li>
+      <li>Optional Discord-sharing integration</li>
+    </ul>
+    <p>
+      Opacity took the place of WMPL, Picard, and Wrap in my collection. I could rip a CD, check the tags, play the album, and see my listening history without switching apps. Sharing on Discord was optional.
+    </p>
+    <figure>
+      <video data-animation playsinline muted loop preload="none" width="1600" height="520"
+        src="/videos/opacity/with-opacity.mp4" poster="/videos/opacity/with-opacity.png"
+        aria-label="CD workflow with Opacity"></video>
+    </figure>
+  </section>
+
+  <section id="interface" aria-labelledby="interface-title">
+    <h2 id="interface-title">Prioritizing User Experience</h2>
+    <p>
+      Using my past experiences with streaming platforms and recently WMPL, I understood much of the necessary user workflow in required functionalities and necessities in a music-listening application.
+    </p>
+    <p>
+      I moved “Now Playing” into the center of the experience on most pages, surfaced recent playlists and albums, and kept top listening stats close to the home view. I split browsing, statistics, settings, and ripping into focused pages so each task had room for its controls.
+    </p>
+    <img src="/images/opacity/study_home.png" loading="lazy" width="1984" height="1144"
+      alt="Opacity Home places Now Playing above recent albums and top artists, albums, and tracks." />
+    <p>
+      The layout, appearance, and sorting remain customizable. I still wanted to maintain the original “lightweight” aspect that Wrap had, so a minimal design was up on my priority list.
+    </p>
+    <img src="/images/opacity/study_queue.png" loading="lazy" width="1984" height="1144"
+      alt="Opacity’s Now Playing view pairs the current album and playback controls with an Up next queue." />
+    <p>
+      The biggest goal of all was quick access to the features used most often, without making every screen carry every control. Opacity was becoming the singular app for all features that I needed, so prioritizing the internal design and layout became a major focal point.
+    </p>
+    <img src="/images/opacity/study_popups.png" loading="lazy" width="1920" height="760"
+      alt="Two Opacity dialogs show MusicBrainz release identifiers and release selection in the same visual style." />
+  </section>
+
+  <section id="engineering" aria-labelledby="engineering-title">
+    <h2 id="engineering-title">Open-Source Solutions</h2>
+    <p>
+      Aside from the core implementation of WMPL and Wrap’s main features into Opacity, I wanted to improve from past findings in prior use-cases to further improve user experience.
+    </p>
+
+    <section id="display-titles" aria-labelledby="display-titles-title">
+      <h3 id="display-titles-title">Display titles were distant in user workflows</h3>
+      <p>
+        Editing the display titles of tracks was disconnected from the process of loading metadata from MusicBrainz’s Picard, as users would have to click on the title in WMPL long after importing the album’s information. This became tedious for albums in different native languages, since I frequently updated the display title with English translations.
+      </p>
+      <p>
+        Therefore, I appended a “Display title” column into the “Metadata editor” page, after you ripped the contents of a CD.
+      </p>
+      <img src="/images/opacity/study_edit-metadata.png" loading="lazy" width="1984" height="1144"
+        alt="The metadata editor keeps original track titles alongside local display titles, including English translations of Japanese titles." />
+    </section>
+
+    <section id="missing-files" aria-labelledby="missing-files-title">
+      <h3 id="missing-files-title">File paths lagged WMPL’s internal logic</h3>
+      <p>
+        Moved song files resulted in unresolved file paths in WMPL, causing major lag in the interface due to lack of fault tolerance. Additionally, WMPL lacked any signifier regarding tracks with missing song files until the user clicked on the given track.
+      </p>
+      <p>
+        To resolve this, I implemented a popup notification system for albums and playlists with unresolved tracks, and an optional backup-recovery system for song files and pathing.
+      </p>
+      <img src="/images/opacity/study_missing-track.png" loading="lazy" width="1984" height="1144"
+        alt="An Opacity playlist displays a themed unavailable-track notification with Dismiss, Check again, and Locate tracks actions." />
+    </section>
+
+    <section id="playlist-additions" aria-labelledby="playlists-title">
+      <h3 id="playlists-title">Improved logic on playlist additions</h3>
+      <p>
+        From my past experience, WMPL perfected the drag-and-drop feature of adding entire albums or specific songs to playlists practically immediately. I wanted to carry that ease of use into Opacity.
+      </p>
+      <p>
+        Opacity stores playlist membership as ordered track IDs in SQLite. I implemented the same drag-and-drop interaction with the added ability of multi-selecting specific songs or entire playlists and adding them to other selected playlists. Entire albums can also be dragged into a playlist. Holding a selection over a page or playlist for about a second opens it, so the user can navigate without releasing the selection.
+      </p>
+      <img src="/images/opacity/study_selection.png" loading="lazy" width="1982" height="1142"
+        alt="Four tracks selected in an Opacity album using checkboxes in the duration column, with selection and Add to playlist controls above." />
+    </section>
+  </section>
+
+  <section id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Outcome and Reflections</h2>
+    <p>
+      Opacity now combines local playback, CD ripping, metadata editing, playlist support, WMPL migration, and listening statistics in one Windows application. It also keeps newly recorded listens distinct from legacy history. Opacity can timestamp a completed listen, while WMPL snapshots only show when a cumulative count was observed.
+    </p>
+    <p>
+      Two systematic boundaries remain, though. MusicBrainz lookups need a network connection unless a usable cached result is available, and Discord still needs its own setup with Discord RPC and developer portal.
+    </p>
+    <p>
+      The biggest lesson was that preserving the old workflow with a wrapper could test the idea, but solving the collector’s full workflow required rebuilding the product boundary around it. As fulfilling as Wrap was to my initial goal of sorting my listening data, recognizing the sacrifice of deprecating WMPL and Wrap for Opacity in my daily workflow ultimately proved worthwhile.
+    </p>
+    <p>
+      This case study proved as a pivotal learning lesson for my experience in product design, as I learned to value user workflow in pertinence towards an app ecosystem, and my mindset when developing new projects has shifted towards such framing.
+    </p>
+    <p>
+      Thank you so much for reading my first ever case study! Many more to come.<br />
+      -zaynedoc
+    </p>
+  </section>
+</CaseStudy>

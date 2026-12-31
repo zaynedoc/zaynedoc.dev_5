@@ -1,0 +1,134 @@
+---
+import Site from './Site.astro';
+import '../styles/case-study.css';
+
+interface Props {
+  title: string;
+  summary: string;
+  date: string;
+  source: string;
+  film: { src: string; poster: string; label: string };
+  sections: { id: string; label: string; nested?: boolean }[];
+}
+
+const { title, summary, date, source, film, sections } = Astro.props;
+const published = new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Site>
+  <article class="study">
+    <div class="column hero study-hero" id="overview">
+      <div class="identity">
+        <h1>{title}</h1>
+        <p>{summary}</p>
+        <div class="study-byline">
+          <a href="/#about" rel="author">Zayne Dockery</a>
+          <time datetime={date}>{published}</time>
+        </div>
+        <div class="study-links">
+          <a href="/#projects">Projects</a>
+          <a href={source} target="_blank" rel="noopener">GitHub ↗︎</a>
+        </div>
+      </div>
+      <div class="study-film">
+        <video controls muted playsinline preload="none" width="1920" height="1080"
+          src={film.src} poster={film.poster} aria-label={film.label}></video>
+      </div>
+    </div>
+    <div class="mesh"></div>
+    <div class="intro-band">
+      <div class="column study-grid">
+        <nav aria-label="Case study sections" class="study-legend">
+          <p>Contents</p>
+          <div class="study-sections">
+            <a href="#overview">Overview</a>
+            {sections.map(({ id, label, nested }) => (
+              <a class:list={{ nested }} href={`#${id}`}>{label}</a>
+            ))}
+          </div>
+          <a href="#overview">Back to Top</a>
+        </nav>
+        <div class="study-body" id="case-study-content">
+          <slot />
+          <nav class="study-links" aria-label="End of case study">
+            <a href="/#projects">Return to projects</a>
+            <a href="#overview">Back to top</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="mesh"></div>
+  </article>
+</Site>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.study-sections a')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
+  const header = document.querySelector('header')!;
+  let active: HTMLAnchorElement | undefined;
+  function updateLegend() {
+    const top = header.offsetHeight + 1;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = atEnd ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= top);
+    const next = links[Math.max(0, index)];
+    if (next === active) return;
+    active?.removeAttribute('aria-current');
+    active = next;
+    active.setAttribute('aria-current', 'location');
+  }
+  updateLegend();
+  window.addEventListener('scroll', updateLegend, { passive: true });
+  window.addEventListener('resize', updateLegend);
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const video of document.querySelectorAll<HTMLVideoElement>('.study video')) {
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'study-play';
+    const label = video.getAttribute('aria-label');
+    play.setAttribute('aria-label', 'Play ' + label);
+    video.before(play);
+
+    if (video.hasAttribute('data-animation')) {
+      let visible = false;
+      let manual: boolean | undefined;
+      function updatePlayback() {
+        if (visible && (manual ?? !reducedMotion.matches)) {
+          video.play().catch(() => { /* The play button remains available. */ });
+        } else {
+          video.pause();
+        }
+      }
+      function updateButton() {
+        play.classList.toggle('is-playing', !video.paused);
+        play.setAttribute('aria-label', (video.paused ? 'Play ' : 'Pause ') + label);
+      }
+      play.addEventListener('click', () => {
+        manual = video.paused;
+        updatePlayback();
+      });
+      video.addEventListener('play', updateButton);
+      video.addEventListener('pause', updateButton);
+      reducedMotion.addEventListener('change', updatePlayback);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        updatePlayback();
+      }).observe(video);
+      continue;
+    }
+
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+    }).observe(video);
+    if (video.closest('.study-film')) video.controls = false;
+    function showControls() {
+      video.controls = true;
+      play.remove();
+    }
+    play.addEventListener('click', () => {
+      showControls();
+      video.focus({ preventScroll: true });
+      video.play().catch(() => { /* Native controls remain available for retry. */ });
+    });
+    video.addEventListener('play', showControls, { once: true });
+  }
+</script>

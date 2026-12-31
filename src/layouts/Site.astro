@@ -1,0 +1,42 @@
+---
+import '@fontsource/arapey/latin-400.css';
+import '@fontsource/inria-serif/latin-700.css';
+import '@fontsource/zalando-sans/latin-400.css';
+import '@fontsource/zalando-sans/latin-400-italic.css';
+import '../styles/site.css';
+
+import Seo from '../components/Seo.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c1a25" />
+    <Seo />
+  </head>
+  <body id="home">
+    <header>
+      <nav class="column" aria-label="Main">
+        <a href="/#home">zaynedoc.dev</a>
+        <span aria-hidden="true">=</span>
+        <div class="nav-array">
+          <span aria-hidden="true">[</span>
+          <a href="/#projects">/projects</a>
+          <a href="/#experience">/experience</a>
+          <a href="/#about">/about</a>
+          <span aria-hidden="true">]</span>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="column">
+        <a href="mailto:zayne@zaynedoc.dev">zayne@zaynedoc.dev</a>
+        <span>design inspired by <a href="https://zed.dev/" target="_blank" rel="noopener">zed.dev ↗︎</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

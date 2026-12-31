@@ -1,0 +1,22 @@
+User-Agent: Twitterbot
+User-Agent: facebookexternalhit
+User-Agent: Facebot
+User-Agent: LinkedInBot
+User-Agent: Slackbot-LinkExpanding
+User-Agent: Discordbot
+Allow: /
+Allow: /library
+Allow: /wave
+Disallow: /resume
+Disallow: /Zayne_Dockery_Resume.pdf
+
+User-Agent: *
+Allow: /
+Disallow: /resume
+Disallow: /library
+Disallow: /wave
+Disallow: /Zayne_Dockery_Resume.pdf
+Disallow: /works/opacity
+
+Host: https://zaynedoc.dev
+Sitemap: https://zaynedoc.dev/sitemap.xml

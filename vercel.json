@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    { "source": "/work", "destination": "/works", "permanent": true },
+    { "source": "/archive", "destination": "/works", "permanent": true },
+    { "source": "/archive/portfolio-v2/1118", "destination": "/works/1118", "permanent": true },
+    { "source": "/archive/portfolio-v2/szg", "destination": "/works/szg", "permanent": true },
+    { "source": "/works/portfolio-v2/1118", "destination": "/works/1118", "permanent": true },
+    { "source": "/works/portfolio-v2/szg", "destination": "/works/szg", "permanent": true },
+    { "source": "/1118", "destination": "/works/1118", "permanent": true },
+    { "source": "/szg", "destination": "/works/szg", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(wave|resume|Zayne_Dockery_Resume\\.pdf)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    }
+  ]
+}

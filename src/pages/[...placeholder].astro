@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+import { pages } from '../seo';
+
+export function getStaticPaths() {
+  return Object.entries(pages).flatMap(([path, page]) => page.placeholder ? [{
+    params: { placeholder: path.slice(1) },
+    props: { title: page.placeholder, path },
+  }] : []);
+}
+
+const { title, path } = Astro.props;
+---
+<Site>
+  <div class="column placeholder">
+    <code>[zayne@zaynedoc /]$ cd {path}</code>
+    <h1>{title}</h1>
+    <p>I’m bringing this page over from my previous portfolio.</p>
+    {path === '/resume' && <a href="/Zayne_Dockery_Resume.pdf" target="_blank" rel="noopener">Open resume ↗︎</a>}
+    <a href="/">Return to the terminal</a>
+  </div>
+</Site>
+<style>
+  .placeholder {
+    display: grid;
+    min-height: calc(100svh - var(--header-height) - 100 * var(--u));
+    align-content: center;
+    justify-items: start;
+    gap: 1em;
+    padding: var(--pad);
+  }
+  @media (max-width: 1199px) {
+    .placeholder { min-height: calc(100svh - var(--header-height) - 132px); }
+  }
+  code { color: var(--muted); font-size: .85em; overflow-wrap: anywhere; }
+</style>
