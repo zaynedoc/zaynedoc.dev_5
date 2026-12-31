@@ -3,12 +3,16 @@ import { spinArch } from './arch';
 
 const sections = new Map([
   ['/home', '#home'], ['/projects', '#projects'], ['/experience', '#experience'], ['/about', '#about'],
+  ['/works/opacity', '/works/opacity'],
+  ['/works', '/works'], ['/roles', '/roles'], ['/me', '/me'],
 ]);
 // Keep unlisted routes separate from the public directory listing.
 const pages = new Map([
   ...sections,
-  ['/szg', '/szg'], ['/works/szg', '/szg'],
-  ['/1118', '/1118'], ['/works/1118', '/1118'],
+  ['/opacity', '/works/opacity'], ['/projects/opacity', '/works/opacity'],
+  ['/szg', '/works/szg'], ['/works/szg', '/works/szg'],
+  ['/1118', '/works/1118'], ['/works/1118', '/works/1118'],
+  ['/resume', '/resume'], ['/library', '/library'], ['/wave', '/wave'],
 ]);
 const help = [
   'dir, ls      list files and pages',

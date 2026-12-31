@@ -1,72 +1,37 @@
 ---
-import '@fontsource/arapey/latin-400.css';
-import '@fontsource/inria-serif/latin-700.css';
-import '@fontsource/zalando-sans/latin-400.css';
-import '@fontsource/zalando-sans/latin-400-italic.css';
-import '../styles/site.css';
+import Site from '../layouts/Site.astro';
 import Showcase from '../components/Showcase.astro';
 import Portrait from '../components/Portrait.astro';
 import { projects, experience } from '../portfolio';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1c1a25" />
-    <title>Zayne Dockery — Developer &amp; Ambassador</title>
-    <meta name="description" content="Zayne Dockery’s projects and experience in full-stack engineering, cloud infrastructure, and design at UCF." />
-  </head>
-  <body id="home">
-    <header>
-      <nav class="column" aria-label="Main">
-        <a href="#home">zaynedoc.dev</a>
-        <span aria-hidden="true">=</span>
-        <div class="nav-array">
-          <span aria-hidden="true">[</span>
-          <a href="#projects">/projects</a>
-          <a href="#experience">/experience</a>
-          <a href="#about">/about</a>
-          <span aria-hidden="true">]</span>
-        </div>
-      </nav>
-    </header>
-    <main>
-      <div class="column hero">
-        <div class="identity">
-          <h1>Zayne Dockery</h1>
-          <p>Ambassador, Developer, Undergraduate</p>
-        </div>
-        <Portrait />
-      </div>
-      <div class="mesh"></div>
-      <div class="intro-band" id="about">
-        <div class="column intro">
-          <p>I build web apps and the cloud infrastructure they run on, while studying information technology at <a href="https://www.ucf.edu/">UCF ↗</a>.</p>
-          <dl>
-            <dt>Now</dt>
-            <dd>Hosting workshops as a <a href="https://www.figma.com/">Figma ↗</a> Campus Leader</dd>
-            <dt>Now</dt>
-            <dd>Helping as web dev at <a href="https://www.instagram.com/kdi.club/">KDI ↗</a> &amp; outreach at <a href="https://club.knighthacks.org/">KH ↗</a></dd>
-            <dt>Next</dt>
-            <dd>Returning to <a href="https://www.bny.com/">BNY ↗</a> as a SWE intern in summer ’27</dd>
-          </dl>
-        </div>
-      </div>
-      <div class="mesh"></div>
-      <div class="column">
-        <Showcase id="projects" title="Recent Works" entries={projects}
-          link="GitHub" href="https://github.com/zaynedoc" />
-        <div class="mesh section-divider" aria-hidden="true"></div>
-        <Showcase id="experience" title="My Journey" entries={experience}
-          link="LinkedIn" href="https://www.linkedin.com/in/zaynedoc/" />
-      </div>
-    </main>
-    <footer>
-      <div class="column">
-        <a href="mailto:zayne@zaynedoc.dev">zayne@zaynedoc.dev ↗</a>
-        <span>design inspired by <a href="https://zed.dev/">zed.dev ↗</a></span>
-      </div>
-    </footer>
-  </body>
-</html>
+<Site>
+  <div class="column hero">
+    <div class="identity">
+      <h1>Zayne Dockery</h1>
+      <p>Ambassador, Developer, Undergraduate</p>
+    </div>
+    <Portrait />
+  </div>
+  <div class="mesh"></div>
+  <div class="intro-band" id="about">
+    <div class="column intro">
+      <p>I build web apps and the cloud infrastructure they run on, while studying information technology at <a href="https://www.ucf.edu/" target="_blank" rel="noopener">UCF ↗︎</a>.</p>
+      <dl>
+        <dt>==</dt>
+        <dd>Hosting workshops as a <a href="https://www.figma.com/" target="_blank" rel="noopener">Figma ↗︎</a> Campus Leader</dd>
+        <dt>==</dt>
+        <dd>Helping as web dev at <a href="https://www.instagram.com/kdi.club/" target="_blank" rel="noopener">KDI ↗︎</a> &amp; outreach at <a href="https://club.knighthacks.org/" target="_blank" rel="noopener">KH ↗︎</a></dd>
+        <dt>>></dt>
+        <dd>Returning to <a href="https://www.bny.com/" target="_blank" rel="noopener">BNY ↗︎</a> as a SWE intern in summer ’27</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="mesh"></div>
+  <div class="column">
+    <Showcase id="projects" title="Recent Works" entries={projects}
+      link="GitHub" href="https://github.com/zaynedoc" />
+    <div class="mesh section-divider" aria-hidden="true"></div>
+    <Showcase id="experience" title="My Journey" entries={experience}
+      link="LinkedIn" href="https://www.linkedin.com/in/zaynedoc/" />
+  </div>
+</Site>

@@ -11,7 +11,7 @@ export const projects: Entry[] = [
   {
     name: 'Opacity',
     detail: '.NET 10, WPF, SQLite, Linux',
-    href: 'https://github.com/zaynedoc/opacity',
+    href: '/works/opacity',
     image: '/images/projects/opacity.webp',
     video: '/videos/projects/opacity.mp4',
     alt: 'Opacity music library with recent albums and listening stats',
@@ -47,15 +47,15 @@ export const experience: Entry[] = [
     name: 'BNY',
     detail: 'Software Engineering Intern',
     href: 'https://www.bny.com/',
-    image: '/images/roles/bny3.webp',
-    alt: 'Zayne and the BNY team in front of their presentation',
+    image: '/images/roles/bny1.webp',
+    alt: 'BNY wordmark',
   },
   {
     name: 'Figma',
     detail: 'Campus Leader',
     href: 'https://www.figma.com/',
-    image: '/images/roles/figma2.webp',
-    alt: 'Figma Best Design Track presentation on campus',
+    image: '/images/roles/figma1.webp',
+    alt: 'Figma wordmark',
   },
   {
     name: 'KDI',

@@ -13,7 +13,7 @@ const { id, title, link, href, entries } = Astro.props;
 <section id={id} aria-labelledby={id + '-heading'}>
   <div class="heading">
     <h2 id={id + '-heading'}>{title}</h2>
-    <a href={href}>{link} ↗</a>
+    <a href={href} target="_blank" rel="noopener">{link} ↗︎</a>
   </div>
   <div class="showcase">
     <div class="stage">
@@ -51,20 +51,31 @@ const { id, title, link, href, entries } = Astro.props;
     const previews = panel.querySelectorAll<HTMLElement>('.preview');
     const rows = panel.querySelectorAll('li');
     let current = 0;
+    let visible = false;
+    let manual: boolean | undefined;
 
-    function select(index: number, play: boolean) {
+    function select(index: number, play?: boolean) {
       const previous = previews[current];
       if (index !== current) {
         previous.querySelector('video')?.pause();
         previous.hidden = true;
         rows[current].querySelector('button')!.dataset.selected = 'false';
+        manual = undefined;
       }
+      if (play !== undefined) manual = play;
       current = index;
-      const preview = previews[index];
-      preview.hidden = false;
+      previews[index].hidden = false;
       rows[index].querySelector('button')!.dataset.selected = 'true';
-      const video = preview.querySelector('video');
-      if (!video || !play) return;
+      updatePlayback();
+    }
+
+    function updatePlayback() {
+      const video = previews[current].querySelector('video');
+      if (!video) return;
+      if (!visible || !(manual ?? !reduced.matches)) {
+        video.pause();
+        return;
+      }
       video.muted = true;
       // Keep the still visible until the first frame is ready.
       video.play().then(() => { video.hidden = false; }).catch(() => {
@@ -77,14 +88,13 @@ const { id, title, link, href, entries } = Astro.props;
       const button = row.querySelector('button')!;
       const video = previews[index].querySelector('video');
       row.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') select(index, !reduced.matches);
+        if (event.pointerType === 'mouse') select(index);
       });
       link.addEventListener('focus', () => {
-        if (link.matches(':focus-visible')) select(index, !reduced.matches);
+        if (link.matches(':focus-visible')) select(index);
       });
       button.addEventListener('click', () => {
-        if (video && !video.paused) video.pause();
-        else select(index, true);
+        select(index, video?.paused);
       });
       function updateControl() {
         const action = video?.paused ? 'Play' : 'Pause';
@@ -95,20 +105,13 @@ const { id, title, link, href, entries } = Astro.props;
       video?.addEventListener('pause', updateControl);
     });
 
-    function pause() {
-      previews[current].querySelector('video')?.pause();
-    }
-    panel.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') pause();
-    });
-    panel.addEventListener('focusout', event => {
-      if (!(event.relatedTarget instanceof Node && panel.contains(event.relatedTarget))) pause();
-    });
     panel.addEventListener('keydown', event => {
-      if (event.key === 'Escape') pause();
+      if (event.key === 'Escape') select(current, false);
     });
+    reduced.addEventListener('change', updatePlayback);
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) pause();
+      visible = entry.isIntersecting;
+      updatePlayback();
     }).observe(panel);
     panel.classList.add('interactive');
   }
